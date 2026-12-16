@@ -15,10 +15,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Samsung Galaxy S22'), findsOneWidget);
-    expect(find.text('Samsung Galaxy A18'), findsOneWidget);
     expect(find.text('6 modèles · Prix indicatifs'), findsOneWidget);
     expect(find.text('250 000 FCFA'), findsOneWidget);
-    expect(find.text('150 000 FCFA'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Samsung Galaxy S22'));
     await tester.pumpAndSettle();

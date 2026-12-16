@@ -299,15 +299,10 @@ class CataloguePage extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: GridView.builder(
+            child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-                childAspectRatio: 0.76,
-              ),
               itemCount: _phones.length,
+              separatorBuilder: (context, index) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 return _TelephoneCard(phone: _phones[index]);
               },
@@ -356,64 +351,71 @@ class _TelephoneCard extends StatelessWidget {
             ),
           );
         },
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              height: 116,
-              width: double.infinity,
-              child: DecoratedBox(
-                decoration: const BoxDecoration(color: Color(0xFFF9FAFC)),
-                child: Center(
-                  child: SizedBox(
-                    width: 92,
-                    height: 100,
-                    child: Hero(
-                      tag: phone.image,
-                      child: Image.asset(
-                        phone.image,
-                        fit: BoxFit.contain,
-                        filterQuality: FilterQuality.medium,
-                        errorBuilder: (context, error, stackTrace) =>
-                            const Icon(
-                              Icons.phone_android_rounded,
-                              color: _blue,
-                              size: 48,
-                            ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 76,
+                height: 76,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF9FAFC),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Center(
+                    child: SizedBox(
+                      width: 60,
+                      height: 66,
+                      child: Hero(
+                        tag: phone.image,
+                        child: Image.asset(
+                          phone.image,
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(
+                                Icons.phone_android_rounded,
+                                color: _blue,
+                                size: 40,
+                              ),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    phone.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: _ink,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      phone.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    phone.price,
-                    style: const TextStyle(
-                      color: _blue,
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
+                    const SizedBox(height: 6),
+                    Text(
+                      phone.price,
+                      style: const TextStyle(
+                        color: _blue,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: 8),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF738096)),
+            ],
+          ),
         ),
       ),
     );
